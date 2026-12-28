@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyBuddyAI - Your Study Assistant</title>
+    <link rel="stylesheet" href="/static/style.css?v=1000">
+</head>
+<body>
+
+    <main class="page">
+        <header class="header">
+            <div class="logo">🤖</div>
+            <div>
+                <h1>StudyBuddyAI</h1>
+                <p>Your friendly AI study assistant</p>
+            </div>
+        </header>
+
+        <section class="welcome">
+            <div class="welcome-icon">📚</div>
+            <h2>Welcome to StudyBuddyAI!</h2>
+            <p>Ask me anything. Let's learn something new today! ✨</p>
+        </section>
+
+        <section class="chat-card">
+            <div class="chat-heading">
+                <span>💬 Your Study Chat</span>
+                <span class="online">● Ready to help</span>
+            </div>
+
+            <div id="chat-box" class="chat-box">
+                <div class="message bot">
+                    👋 Hello! I'm StudyBuddyAI. Ask me a question about
+                    your studies, and I'll do my best to explain it simply.
+                </div>
+            </div>
+
+            <div class="input-area">
+                <input
+                    type="text"
+                    id="user-input"
+                    placeholder="Type your question here..."
+                    autocomplete="off"
+                >
+                <button id="send-button" onclick="sendMessage()">
+                    Send ➤
+                </button>
+            </div>
+
+            <p class="footer-note">
+                🌟 Learn at your own pace. Keep asking questions!
+            </p>
+        </section>
+    </main>
+
+    <script src="/static/script.js?v=1000"></script>
+</body>
+</html>
