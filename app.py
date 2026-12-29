@@ -377,5 +377,50 @@ Rules:
     }), 503
 
 
+# AI NOTES GENERATOR
+@app.route("/api/notes", methods=["POST"])
+def generate_notes():
+    if not client:
+        return jsonify({"error": "Gemini API key is missing."}), 500
+
+    data = request.get_json(silent=True) or {}
+    subject = data.get("subject", "").strip()
+    topic = data.get("topic", "").strip()
+
+    if not subject or not topic:
+        return jsonify({"error": "Please enter a subject and topic."}), 400
+
+    prompt = f"""
+    Create clear and student-friendly study notes.
+
+    Subject: {subject}
+    Topic: {topic}
+
+    Include:
+    1. Introduction
+    2. Important concepts
+    3. Key points
+    4. Examples
+    5. Short summary
+    6. Five revision questions
+
+    Use simple language, headings and bullet points.
+    """
+
+    for model in MODELS:
+        try:
+            response = client.models.generate_content(
+                model=model,
+                contents=prompt
+            )
+
+            if response.text:
+                return jsonify({"notes": response.text})
+
+        except Exception:
+            continue
+
+    return jsonify({"error": "Unable to generate notes. Please try again."}), 503
+
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=8080, debug=False)

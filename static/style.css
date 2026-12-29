@@ -495,3 +495,33 @@ body {
         padding: 18px;
     }
 }
+
+/* AI Notes Generator */
+#notes-panel {
+    background: linear-gradient(135deg, #ecfdf5, #eff6ff);
+}
+
+#notes-panel h1 {
+    color: #047857;
+}
+
+#notes-results {
+    max-width: 850px;
+    margin-top: 25px;
+    padding: 20px;
+    border-radius: 14px;
+    background: white;
+    color: #1f2937;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+#generate-notes {
+    background: #059669;
+}
+
+#generate-notes:hover {
+    background: #047857;
+}
+

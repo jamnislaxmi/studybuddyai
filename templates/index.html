@@ -23,6 +23,11 @@
                 📝 AI Quiz Generator
             </button>
 
+<button class="new-chat" id="notes-button"
+        style="margin-top:10px;background:#059669;">
+    📚 AI Notes Generator
+</button>
+
             <div class="history-heading">RECENT CHATS</div>
             <div id="history-list" class="history-list"></div>
 
@@ -116,7 +121,35 @@
         <div id="quiz-results"></div>
     </section>
     
-    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    
+<section id="notes-panel" class="quiz-panel" style="display:none;">
+    <div class="quiz-header">
+        <h1>📚 AI Notes Generator</h1>
+        <button id="close-notes">← Back to Chat</button>
+    </div>
+
+    <p>Generate simple and useful study notes with AI!</p>
+
+    <label for="notes-subject">Choose your subject</label>
+    <select id="notes-subject">
+        <option>Science</option>
+        <option>Mathematics</option>
+        <option>English</option>
+        <option>History</option>
+        <option>Geography</option>
+        <option>Computer Science</option>
+    </select>
+
+    <label for="notes-topic">Enter your chapter or topic</label>
+    <input id="notes-topic" type="text"
+           placeholder="Example: Photosynthesis">
+
+    <button id="generate-notes">Generate My Notes ✨</button>
+
+    <div id="notes-results"></div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script src="/static/script.js?v=2001"></script>
 </body>

@@ -514,3 +514,64 @@ function gradeQuiz() {
 
     quizResults.appendChild(retry);
 }
+
+// AI NOTES GENERATOR
+const notesButton = document.getElementById("notes-button");
+const notesPanel = document.getElementById("notes-panel");
+const closeNotes = document.getElementById("close-notes");
+const generateNotes = document.getElementById("generate-notes");
+const notesResults = document.getElementById("notes-results");
+
+if (notesButton && notesPanel && closeNotes && generateNotes) {
+
+    notesButton.onclick = () => {
+        document.querySelector(".app-layout").style.display = "none";
+        notesPanel.style.display = "block";
+    };
+
+    closeNotes.onclick = () => {
+        notesPanel.style.display = "none";
+        document.querySelector(".app-layout").style.display = "";
+    };
+
+    generateNotes.onclick = async () => {
+        const subject = document.getElementById("notes-subject").value;
+        const topic = document.getElementById("notes-topic").value.trim();
+
+        if (!topic) {
+            alert("Please enter a chapter or topic.");
+            return;
+        }
+
+        generateNotes.disabled = true;
+        generateNotes.textContent = "Generating Notes...";
+        notesResults.textContent = "Please wait. Gemini AI is preparing your notes...";
+
+        try {
+            const response = await fetch("/api/notes", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    subject: subject,
+                    topic: topic
+                })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.error || "Unable to generate notes.");
+            }
+
+            notesResults.textContent = data.notes;
+
+        } catch (error) {
+            notesResults.textContent = "Error: " + error.message;
+        } finally {
+            generateNotes.disabled = false;
+            generateNotes.textContent = "Generate My Notes ✨";
+        }
+    };
+}
